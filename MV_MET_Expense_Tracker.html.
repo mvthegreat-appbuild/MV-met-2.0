@@ -1,1 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="MV MET personal monthly expense tracker">
 
+<title>MV MET — Monthly Expense Tracker</title>
+<style>
+:root{--bg:#080d19;--panel:#111a2d;--panel2:#17233a;--line:#263650;--muted:#91a2bd;--white:#f5f8ff;--cyan:#38bdf8;--green:#34d399;--yellow:#fbbf24;--pink:#f472b6;--purple:#a78bfa;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#14213b 0,#080d19 52%);color:var(--white);font:15px system-ui,-apple-system,"Noto Sans Tamil","Noto Sans",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:980px;margin:auto;padding:18px 14px 90px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 18px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#22d3ee,#6366f1);display:grid;place-items:center;color:#07111e;font-weight:950;font-size:18px;box-shadow:0 8px 25px #22d3ee33}
+h1{font-size:24px;letter-spacing:1px;margin:0}.sub{font-size:12px;color:var(--muted)}
+.pill,.btn{border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--white);padding:10px 13px}
+.btn.primary{background:linear-gradient(135deg,#0891b2,#4f46e5);border:0;font-weight:750}.btn.danger{color:#fecdd3;border-color:#7f1d35}.btn.small{padding:7px 10px;font-size:13px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 13px}.tab{white-space:nowrap;padding:10px 13px;border-radius:12px;color:var(--muted);background:#111a2d;border:1px solid var(--line)}.tab.active{color:#07111e;background:var(--cyan);font-weight:800}
+.card{background:linear-gradient(155deg,#14213a,#101829);border:1px solid var(--line);border-radius:19px;padding:16px;margin:10px 0;box-shadow:0 12px 30px #0002}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#0d1729;border:1px solid #263650;border-radius:15px;padding:13px}.metric .label{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:23px;margin-top:5px;letter-spacing:.2px}.cyan{color:var(--cyan)}.green{color:var(--green)}.yellow{color:var(--yellow)}.pink{color:var(--pink)}.purple{color:var(--purple)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.smalltxt{font-size:12px;color:var(--muted)}h2{font-size:17px;margin:0 0 13px}h3{font-size:14px;margin:0}
+.progress{height:9px;background:#263650;border-radius:99px;overflow:hidden;margin:10px 0}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#34d399);border-radius:99px}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#0a1323;color:var(--white);border:1px solid #30425f;border-radius:11px;padding:12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.full{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #263650}.item:last-child{border-bottom:0}.iconbox{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#1c2b45;font-size:18px;flex-shrink:0}.left{display:flex;align-items:center;gap:10px;min-width:0}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.amount{font-weight:800;white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:28px 8px}
+.hidden{display:none!important}.barrow{display:grid;grid-template-columns:minmax(80px,1fr) minmax(40px,.8fr) auto;gap:8px;align-items:center;margin:12px 0;font-size:13px}.amt{text-align:right;white-space:nowrap}.amt small{color:var(--muted);margin-left:5px;font-size:11px}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:50%;display:inline-block}.bar{height:9px;background:#263650;border-radius:9px;overflow:hidden}.bar span{height:100%;display:block;border-radius:9px;background:linear-gradient(90deg,#38bdf8,#a78bfa)}
+footer{text-align:center;color:#64748b;font-size:11px;padding:25px 0}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.app{padding:25px 22px 60px}}
+@media(max-width:440px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.metric strong{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">MV</div><div><h1>MV MET</h1><div class="sub" data-en="MONTHLY EXPENSE TRACKER" data-ta="மாதாந்திர செலவுக் கணக்கு">MONTHLY EXPENSE TRACKER</div></div></div><button class="pill" id="langBtn">தமிழ்</button></header>
+<nav class="tabs" id="tabs">
+<button class="tab active" data-page="home">⌂ <span data-en="Home" data-ta="முகப்பு">Home</span></button>
+<button class="tab" data-page="expenses">↕ <span data-en="Transactions" data-ta="பரிவர்த்தனைகள்">Transactions</span></button>
+<button class="tab" data-page="income">⇩ <span data-en="Income" data-ta="வருமானம்">Income</span></button>
+<button class="tab" data-page="categories">▦ <span data-en="Categories" data-ta="வகைகள்">Categories</span></button>
+<button class="tab" data-page="reports">▥ <span data-en="Reports" data-ta="அறிக்கைகள்">Reports</span></button>
+<button class="tab" data-page="settings">⚙ <span data-en="Settings" data-ta="அமைப்புகள்">Settings</span></button>
+</nav>
+
+<section id="home" class="page">
+<div class="card">
+<div class="row"><div><div class="smalltxt" data-en="MONTHLY OVERVIEW" data-ta="மாதாந்திர விவரம்">MONTHLY OVERVIEW</div><h2 id="monthTitle">November 2026</h2></div><input id="monthPick" type="month" style="max-width:160px"></div>
+<div class="grid">
+<div class="metric"><div class="label" data-en="Total expenses" data-ta="மொத்த செலவு">Total expenses</div><strong class="cyan" id="total">₹0</strong></div>
+<div class="metric"><div class="label" data-en="Total income" data-ta="மொத்த வருமானம்">Total income</div><strong class="purple" id="incomeVal">₹0</strong></div>
+<div class="metric"><div class="label" data-en="Remaining" data-ta="மீதம்">Remaining</div><strong class="green" id="remaining">₹0</strong></div>
+<div class="metric"><div class="label" data-en="Transactions" data-ta="பரிவர்த்தனைகள்">Transactions</div><strong class="yellow" id="count">0</strong></div>
+</div>
+<div class="row" style="margin-top:16px"><span class="smalltxt" data-en="Income used" data-ta="வருமானப் பயன்பாடு">Income used</span><b id="percent">0%</b></div><div class="progress"><span id="progress" style="width:0%"></span></div>
+<div class="actions"><button class="btn primary" id="quickAdd">＋ <span data-en="Add expense" data-ta="செலவு சேர்க்க">Add expense</span></button><button class="btn" id="addIncomeBtn">＋ <span data-en="Add income" data-ta="வருமானம் சேர்க்க">Add income</span></button></div>
+</div>
+<div class="card"><h2 data-en="Category breakdown" data-ta="வகை வாரியான செலவு">Category breakdown</h2><div id="breakdown"></div></div>
+<div class="card"><h2 data-en="Category pie chart" data-ta="வகை வட்ட வரைபடம்">Category pie chart</h2><div id="pie"></div></div>
+</section>
+
+<section id="expenses" class="page hidden">
+<div class="card"><div class="row"><h2 data-en="Transactions" data-ta="பரிவர்த்தனைகள்">Transactions</h2><button class="btn primary" id="newExpense">＋ <span data-en="Add new" data-ta="புதிய செலவு">Add new</span></button></div>
+<div class="formgrid"><div class="field"><label data-en="Search" data-ta="தேடல்">Search</label><input id="searchTx" placeholder="Search description / category"></div><div class="field"><label data-en="Month" data-ta="மாதம்">Month</label><input type="month" id="filterMonth"></div></div><div id="txList"></div></div>
+</section>
+
+<section id="income" class="page hidden">
+<div class="card"><div class="row"><h2 data-en="Income" data-ta="வருமானம்">Income</h2><button class="btn primary" id="newIncome">＋ <span data-en="Add income" data-ta="வருமானம் சேர்க்க">Add income</span></button></div>
+<div class="formgrid"><div class="field"><label data-en="Month" data-ta="மாதம்">Month</label><input type="month" id="incomeMonth"></div><div class="field"><label data-en="Total income" data-ta="மொத்த வருமானம்">Total income</label><div id="incomeTotalTab" class="green" style="font-size:22px;font-weight:800;padding:8px 0">₹0</div></div></div><div id="incomeList"></div></div>
+<div class="card"><div class="row"><h2 data-en="Income sub categories" data-ta="வருமான துணை வகைகள்">Income sub categories</h2><button class="btn primary" id="addIncCat">＋ <span data-en="Add" data-ta="சேர்க்க">Add</span></button></div><p class="smalltxt" data-en="Salary, Other etc. You can add, rename or archive them any time." data-ta="சம்பளம், இதர போன்றவை. எப்போது வேண்டுமானாலும் சேர்க்கலாம், பெயர் மாற்றலாம் அல்லது காப்பகப்படுத்தலாம்.">Salary, Other etc. You can add, rename or archive them any time.</p><div id="incCatList"></div></div>
+</section>
+
+<section id="categories" class="page hidden">
+<div class="card"><div class="row"><h2 data-en="Manage categories" data-ta="செலவு வகைகளை நிர்வகி">Manage categories</h2><button class="btn primary" id="addCat">＋ <span data-en="Add category" data-ta="வகை சேர்க்க">Add category</span></button></div><p class="smalltxt" data-en="You can add, rename, recolour or archive categories at any time. Existing transactions remain safe." data-ta="எப்போது வேண்டுமானாலும் வகைகளைச் சேர்க்கலாம், பெயர்/நிறம் மாற்றலாம் அல்லது காப்பகப்படுத்தலாம். பழைய செலவுகள் பாதுகாப்பாக இருக்கும்.">You can add, rename, recolour or archive categories at any time. Existing transactions remain safe.</p><div id="catList"></div></div>
+</section>
+
+<section id="reports" class="page hidden">
+<div class="card"><h2 data-en="Monthly report" data-ta="மாதாந்திர அறிக்கை">Monthly report</h2><div class="field"><label data-en="Select month" data-ta="மாதத்தைத் தேர்வு">Select month</label><input id="reportMonth" type="month"></div><div class="grid"><div class="metric"><div class="label" data-en="Spent" data-ta="செலவு">Spent</div><strong class="cyan" id="reportTotal">₹0</strong></div><div class="metric"><div class="label" data-en="Entries" data-ta="பதிவுகள்">Entries</div><strong class="yellow" id="reportCount">0</strong></div></div><div id="reportBars" style="margin-top:15px"></div></div>
+</section>
+
+<section id="settings" class="page hidden">
+<div class="card"><h2 data-en="Settings & data" data-ta="அமைப்புகள் மற்றும் தரவு">Settings & data</h2>
+<div class="field"><label data-en="Currency symbol" data-ta="நாணயக் குறியீடு">Currency symbol</label><select id="currency"><option value="₹">₹ INR</option><option value="$">$ USD</option><option value="£">£ GBP</option><option value="€">€ EUR</option></select></div>
+<div class="actions"><button class="btn primary" id="saveSettings" data-en="Save settings" data-ta="அமைப்புகளைச் சேமி">Save settings</button><button class="btn" id="exportJson" data-en="Backup data (JSON)" data-ta="தரவு காப்புப்பிரதி (JSON)">Backup data (JSON)</button><button class="btn" id="exportCsv" data-en="Export expenses (CSV)" data-ta="செலவுகளை ஏற்றுமதி (CSV)">Export expenses (CSV)</button><label class="btn" for="importFile" style="display:inline-flex;align-items:center">Import backup<input id="importFile" type="file" accept="application/json" hidden></label></div>
+<p class="smalltxt" data-en="Your entries are saved on this device. Keep regular backups. Google Sheets synchronisation will be added in a later connected version." data-ta="உங்கள் பதிவுகள் இந்தச் சாதனத்தில் சேமிக்கப்படும். அவ்வப்போது காப்புப்பிரதி எடுக்கவும். Google Sheets ஒத்திசைவு அடுத்த இணைக்கப்பட்ட பதிப்பில் சேர்க்கப்படும்.">Your entries are saved on this device. Keep regular backups. Google Sheets synchronisation will be added in a later connected version.</p>
+<div class="actions"><button class="btn danger" id="resetData" data-en="Reset all app data" data-ta="அனைத்து தரவையும் அழி">Reset all app data</button></div>
+</div>
+</section>
+<footer>MV MET • Personal use • Offline-first prototype</footer>
+</div>
+
+<dialog id="expenseDialog" style="background:#111a2d;color:#f5f8ff;border:1px solid #30425f;border-radius:18px;width:min(94%,560px);padding:20px">
+<form id="expenseForm"><div class="row"><h2 id="expenseDialogTitle">Add expense</h2><button type="button" class="btn small" data-close="expenseDialog">✕</button></div><input type="hidden" id="editId">
+<div class="formgrid">
+<div class="field"><label data-en="Amount (₹)" data-ta="தொகை (₹)">Amount (₹)</label><input required id="amount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+<div class="field"><label data-en="Date" data-ta="தேதி">Date</label><input required id="date" type="date"></div>
+<div class="field"><label data-en="Category" data-ta="வகை">Category</label><select required id="category"></select></div>
+<div class="field"><label data-en="Subcategory" data-ta="துணை வகை">Subcategory</label><input id="subcategory" placeholder="Optional"></div>
+<div class="field"><label data-en="Payment method" data-ta="பணம் செலுத்திய முறை">Payment method</label><select id="payment"><option>Cash</option><option>UPI</option><option>Debit Card</option><option>Credit Card</option><option>Bank Transfer</option><option>Other</option></select></div>
+<div class="field"><label data-en="Description" data-ta="விவரம்">Description</label><input id="description" placeholder="Optional"></div>
+<div class="field full"><label data-en="Notes" data-ta="குறிப்புகள்">Notes</label><textarea id="notes" rows="2"></textarea></div>
+</div><div class="actions"><button class="btn primary" type="submit" data-en="Save expense" data-ta="செலவைச் சேமி">Save expense</button><button type="button" class="btn" data-close="expenseDialog" data-en="Cancel" data-ta="ரத்து">Cancel</button></div></form></dialog>
+
+<dialog id="incomeDialog" style="background:#111a2d;color:#f5f8ff;border:1px solid #30425f;border-radius:18px;width:min(94%,560px);padding:20px">
+<form id="incomeForm"><div class="row"><h2 id="incomeDialogTitle">Add income</h2><button type="button" class="btn small" data-close="incomeDialog">✕</button></div><input type="hidden" id="incEditId">
+<div class="formgrid">
+<div class="field"><label data-en="Amount (₹)" data-ta="தொகை (₹)">Amount (₹)</label><input required id="incAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+<div class="field"><label data-en="Date" data-ta="தேதி">Date</label><input required id="incDate" type="date"></div>
+<div class="field"><label data-en="Income sub category" data-ta="வருமான துணை வகை">Income sub category</label><select required id="incCategory"></select></div>
+<div class="field"><label data-en="Description" data-ta="விவரம்">Description</label><input id="incDescription" placeholder="Optional"></div>
+<div class="field full"><label data-en="Notes" data-ta="குறிப்புகள்">Notes</label><textarea id="incNotes" rows="2"></textarea></div>
+</div><div class="actions"><button class="btn primary" type="submit" data-en="Save income" data-ta="வருமானத்தைச் சேமி">Save income</button><button type="button" class="btn" data-close="incomeDialog" data-en="Cancel" data-ta="ரத்து">Cancel</button></div></form></dialog>
+
+<dialog id="categoryDialog" style="background:#111a2d;color:#f5f8ff;border:1px solid #30425f;border-radius:18px;width:min(94%,480px);padding:20px">
+<form id="categoryForm"><div class="row"><h2 id="categoryDialogTitle">Add category</h2><button type="button" class="btn small" data-close="categoryDialog">✕</button></div><input type="hidden" id="catId"><input type="hidden" id="catKind" value="expense">
+<div class="field"><label data-en="Category name (English)" data-ta="வகை பெயர் (ஆங்கிலம்)">Category name (English)</label><input required id="catEn"></div>
+<div class="field"><label data-en="Category name (Tamil)" data-ta="வகை பெயர் (தமிழ்)">Category name (Tamil)</label><input id="catTa" lang="ta"></div>
+<div class="formgrid"><div class="field"><label data-en="Icon (emoji)" data-ta="குறியீடு (emoji)">Icon (emoji)</label><input id="catIcon" value="📁"></div><div class="field"><label data-en="Colour" data-ta="நிறம்">Colour</label><input id="catColor" type="color" value="#38bdf8" style="height:44px;padding:4px"></div></div>
+<div class="actions"><button class="btn primary" type="submit" data-en="Save category" data-ta="வகையைச் சேமி">Save category</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date(), monthNow=()=>today.toISOString().slice(0,7), dateNow=()=>today.toISOString().slice(0,10);
+const seedCats=[
+["food","Food & Groceries","உணவு மற்றும் மளிகை","🛒","#34d399"],
+["rent","House Rent","வீட்டு வாடகை","🏠","#38bdf8"],
+["bills","Electricity & Water","மின்சாரம் மற்றும் தண்ணீர்","💡","#fbbf24"],
+["transport","Transport","போக்குவரத்து","🚗","#a78bfa"],
+["education","Education","கல்வி","📚","#60a5fa"],
+["medical","Medical","மருத்துவம்","🩺","#fb7185"],
+["shopping","Shopping","வாங்குதல்","🛍️","#f472b6"],
+["family","Family","குடும்பம்","👨‍👩‍👧","#2dd4bf"],
+["emi","EMI & Loans","கடன் தவணை","🏦","#f97316"],
+["entertainment","Entertainment","பொழுதுபோக்கு","🎬","#c084fc"],
+["savings","Savings","சேமிப்பு","💰","#4ade80"],
+["other","Other","இதர செலவுகள்","📌","#94a3b8"]];
+const seedInc=[
+["salary","Salary","சம்பளம்","💼","#34d399"],
+["business","Business","வணிகம்","🏪","#38bdf8"],
+["interest","Interest","வட்டி","🏦","#fbbf24"],
+["gift","Gift","பரிசு","🎁","#f472b6"],
+["other_inc","Other","இதர வருமானம்","📌","#94a3b8"]];
+const mk=x=>({id:x[0],en:x[1],ta:x[2],icon:x[3],color:x[4],archived:false});
+let db=JSON.parse(localStorage.getItem("mvmet_db")||"null")||{categories:seedCats.map(mk),expenses:[],currency:"₹",lang:"en"};
+db.income=db.income||[];db.incomeCats=db.incomeCats||seedInc.map(mk);db.currency=db.currency||"₹";
+let lang=db.lang||"en", page="home";
+function save(){db.lang=lang;localStorage.setItem("mvmet_db",JSON.stringify(db))}
+function tr(en,ta){return lang==="ta"?ta:en}
+function money(n){return (db.currency||"₹")+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2})}
+function cat(id){return db.categories.find(c=>c.id===id)}
+function catName(c){return c?(lang==="ta"&&c.ta?c.ta:c.en):tr("Uncategorised","வகைப்படுத்தப்படாதது")}
+function monthExpenses(m){return db.expenses.filter(e=>e.date&&e.date.startsWith(m))}
+function icat(id){return db.incomeCats.find(c=>c.id===id)}
+function monthIncome(m){return db.income.filter(e=>e.date&&e.date.startsWith(m))}
+function setPage(p){page=p;document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==p));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.page===p));render()}
+function translate(){document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);$("langBtn").textContent=lang==="en"?"தமிழ்":"English";document.documentElement.lang=lang==="ta"?"ta":"en";render()}
+function render(){
+ const m=$("monthPick").value||monthNow(), ex=monthExpenses(m), total=ex.reduce((a,e)=>a+Number(e.amount),0), inc=monthIncome(m).reduce((a,e)=>a+Number(e.amount),0), rem=inc-total, pct=inc?Math.min(100,total/inc*100):0;
+ $("monthTitle").textContent=new Date(m+"-02").toLocaleDateString(lang==="ta"?"ta-IN":"en-IN",{month:"long",year:"numeric"});
+ $("total").textContent=money(total);$("incomeVal").textContent=money(inc);$("remaining").textContent=money(rem);$("remaining").className=rem<0?"pink":"green";$("count").textContent=ex.length;$("percent").textContent=pct.toFixed(1)+"%";$("progress").style.width=pct+"%";
+ const sums={};ex.forEach(e=>sums[e.category]=(sums[e.category]||0)+Number(e.amount));const sorted=Object.entries(sums).sort((a,b)=>b[1]-a[1]);
+ $("breakdown").innerHTML=sorted.length?sorted.map(([id,v])=>{let c=cat(id),p=total?v/total*100:0;return `<div class="barrow"><span class="truncate">${c?.icon||"📁"} ${escapeHtml(catName(c))}</span><div class="bar"><span style="width:${p}%;background:${c?.color||"#38bdf8"}"></span></div><div class="amt"><b>${money(v)}</b><small>${p.toFixed(1)}%</small></div></div>`}).join(""):`<div class="empty">${tr("No category data yet.","வகை விவரங்கள் இல்லை.")}</div>`;
+ $("pie").innerHTML=pieHtml(sorted,total);
+ renderTx();renderCats();renderIncome();renderReports();
+}
+function pieHtml(sorted,total){
+ if(!sorted.length||!total)return `<div class="empty">${tr("No category data yet.","வகை விவரங்கள் இல்லை.")}</div>`;
+ let a0=-Math.PI/2,paths="";
+ sorted.forEach(([id,v])=>{let c=cat(id),col=c?.color||"#38bdf8",f=v/total;
+  if(f>=0.9999){paths+=`<circle cx="100" cy="100" r="90" fill="${col}"/>`;return}
+  let a1=a0+f*2*Math.PI,x0=100+90*Math.cos(a0),y0=100+90*Math.sin(a0),x1=100+90*Math.cos(a1),y1=100+90*Math.sin(a1);
+  paths+=`<path d="M100 100L${x0.toFixed(2)} ${y0.toFixed(2)}A90 90 0 ${f>0.5?1:0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${col}" stroke="#101829" stroke-width="2"/>`;a0=a1});
+ const legend=sorted.map(([id,v])=>{let c=cat(id);return `<span><i style="background:${c?.color||"#38bdf8"}"></i>${c?.icon||"📁"} ${escapeHtml(catName(c))} ${(v/total*100).toFixed(1)}%</span>`}).join("");
+ return `<svg viewBox="0 0 200 200" style="width:min(260px,80%);display:block;margin:auto">${paths}</svg><div class="legend">${legend}</div>`}
+function expenseRow(e){let c=cat(e.category);return `<div class="item"><div class="left"><div class="iconbox">${c?.icon||"📁"}</div><div style="min-width:0"><div class="truncate"><b>${escapeHtml(e.description||catName(c))}</b></div><div class="smalltxt">${escapeHtml(catName(c))} · ${e.date} · ${escapeHtml(e.payment||"")}</div></div></div><div style="text-align:right"><div class="amount cyan">${money(e.amount)}</div><div class="actions" style="justify-content:flex-end;margin-top:4px"><button class="btn small" onclick="editExpense('${e.id}')">✎</button><button class="btn small danger" onclick="deleteExpense('${e.id}')">×</button></div></div></div>`}
+function renderTx(){let q=($("searchTx").value||"").toLowerCase(),m=$("filterMonth").value;let arr=[...db.expenses].filter(e=>(!m||e.date.startsWith(m))&&(!q||[e.description,e.notes,e.subcategory,catName(cat(e.category))].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));$("txList").innerHTML=arr.length?arr.map(expenseRow).join(""):`<div class="empty">${tr("No matching transactions.","பொருந்தும் செலவுகள் இல்லை.")}</div>`}
+function renderCats(){$("catList").innerHTML=db.categories.map(c=>`<div class="item"><div class="left"><div class="iconbox" style="color:${c.color}">${c.icon}</div><div><b>${escapeHtml(catName(c))}</b><div class="smalltxt">${escapeHtml(c.en)}${c.archived?" · "+tr("Archived","காப்பகப்படுத்தப்பட்டது"):""}</div></div></div><div class="actions"><button class="btn small" onclick="editCat('${c.id}')">✎</button><button class="btn small" onclick="archiveCat('${c.id}')">${c.archived?tr("Restore","மீட்டெடு"):tr("Archive","காப்பகம்")}</button></div></div>`).join("");let opts=db.categories.filter(c=>!c.archived).map(c=>`<option value="${c.id}">${c.icon} ${escapeHtml(catName(c))}</option>`).join("");$("category").innerHTML=opts||`<option value="">${tr("Add a category first","முதலில் வகை சேர்க்கவும்")}</option>`}
+function renderReports(){let m=$("reportMonth").value||monthNow(),ex=monthExpenses(m),total=ex.reduce((a,e)=>a+Number(e.amount),0),sums={};ex.forEach(e=>sums[e.category]=(sums[e.category]||0)+Number(e.amount));$("reportTotal").textContent=money(total);$("reportCount").textContent=ex.length;let arr=Object.entries(sums).sort((a,b)=>b[1]-a[1]);$("reportBars").innerHTML=arr.length?arr.map(([id,v])=>{let c=cat(id);return `<div class="barrow"><span>${c?.icon||"📁"} ${escapeHtml(catName(c))}</span><div class="bar"><span style="width:${total?v/total*100:0}%;background:${c?.color||"#38bdf8"}"></span></div><div class="amt"><b>${money(v)}</b><small>${total?(v/total*100).toFixed(1):0}%</small></div></div>`}).join(""):`<div class="empty">${tr("No report data for this month.","இந்த மாதத்திற்கான அறிக்கை இல்லை.")}</div>`}
+function renderIncome(){
+ let m=$("incomeMonth").value||monthNow(),arr=monthIncome(m).sort((a,b)=>b.date.localeCompare(a.date)),t=arr.reduce((a,e)=>a+Number(e.amount),0);
+ $("incomeTotalTab").textContent=money(t);
+ $("incomeList").innerHTML=arr.length?arr.map(e=>{let c=icat(e.category);return `<div class="item"><div class="left"><div class="iconbox">${c?.icon||"📁"}</div><div style="min-width:0"><div class="truncate"><b>${escapeHtml(e.description||catName(c))}</b></div><div class="smalltxt">${escapeHtml(catName(c))} · ${e.date}</div></div></div><div style="text-align:right"><div class="amount green">${money(e.amount)}</div><div class="actions" style="justify-content:flex-end;margin-top:4px"><button class="btn small" onclick="editIncome('${e.id}')">✎</button><button class="btn small danger" onclick="deleteIncome('${e.id}')">×</button></div></div></div>`}).join(""):`<div class="empty">${tr("No income this month yet.","இந்த மாதம் இன்னும் வருமானம் இல்லை.")}</div>`;
+ $("incCatList").innerHTML=db.incomeCats.map(c=>`<div class="item"><div class="left"><div class="iconbox" style="color:${c.color}">${c.icon}</div><div><b>${escapeHtml(catName(c))}</b><div class="smalltxt">${escapeHtml(c.en)}${c.archived?" · "+tr("Archived","காப்பகப்படுத்தப்பட்டது"):""}</div></div></div><div class="actions"><button class="btn small" onclick="editIncCat('${c.id}')">✎</button><button class="btn small" onclick="archiveIncCat('${c.id}')">${c.archived?tr("Restore","மீட்டெடு"):tr("Archive","காப்பகம்")}</button></div></div>`).join("");
+ $("incCategory").innerHTML=db.incomeCats.filter(c=>!c.archived).map(c=>`<option value="${c.id}">${c.icon} ${escapeHtml(catName(c))}</option>`).join("")||`<option value="">${tr("Add a sub category first","முதலில் துணை வகை சேர்க்கவும்")}</option>`}
+function openIncome(e){$("incomeForm").reset();$("incEditId").value=e?.id||"";$("incAmount").value=e?.amount||"";$("incDate").value=e?.date||dateNow();$("incCategory").value=e?.category||db.incomeCats.find(c=>!c.archived)?.id||"";$("incDescription").value=e?.description||"";$("incNotes").value=e?.notes||"";$("incomeDialogTitle").textContent=e?tr("Edit income","வருமானத்தைத் திருத்து"):tr("Add income","வருமானம் சேர்க்க");$("incomeDialog").showModal()}
+function editIncome(id){let e=db.income.find(x=>x.id===id);if(e)openIncome(e)}
+function deleteIncome(id){if(confirm(tr("Delete this income?","இந்த வருமானத்தை நீக்கவா?"))){db.income=db.income.filter(e=>e.id!==id);save();render()}}
+$("incomeForm").addEventListener("submit",ev=>{ev.preventDefault();let id=$("incEditId").value;let e={id:id||crypto.randomUUID(),amount:Number($("incAmount").value),date:$("incDate").value,category:$("incCategory").value,description:$("incDescription").value.trim(),notes:$("incNotes").value.trim(),updatedAt:new Date().toISOString()};if(id){let i=db.income.findIndex(x=>x.id===id);db.income[i]=e}else db.income.push(e);save();$("incomeDialog").close();render()});
+function editIncCat(id){let c=icat(id);if(c)openCat(c,"income")}
+function archiveIncCat(id){let c=icat(id);if(!c)return;c.archived=!c.archived;save();render()}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openExpense(e){$("expenseForm").reset();$("editId").value=e?.id||"";$("amount").value=e?.amount||"";$("date").value=e?.date||dateNow();$("category").value=e?.category||db.categories.find(c=>!c.archived)?.id||"";$("subcategory").value=e?.subcategory||"";$("payment").value=e?.payment||"Cash";$("description").value=e?.description||"";$("notes").value=e?.notes||"";$("expenseDialogTitle").textContent=e?tr("Edit expense","செலவைத் திருத்து"):tr("Add expense","செலவு சேர்க்க");$("expenseDialog").showModal()}
+function editExpense(id){let e=db.expenses.find(x=>x.id===id);if(e)openExpense(e)}
+function deleteExpense(id){if(confirm(tr("Delete this expense?","இந்தச் செலவை நீக்கவா?"))){db.expenses=db.expenses.filter(e=>e.id!==id);save();render()}}
+$("expenseForm").addEventListener("submit",ev=>{ev.preventDefault();let id=$("editId").value;let e={id:id||crypto.randomUUID(),amount:Number($("amount").value),date:$("date").value,category:$("category").value,subcategory:$("subcategory").value.trim(),payment:$("payment").value,description:$("description").value.trim(),notes:$("notes").value.trim(),updatedAt:new Date().toISOString()};if(id){let i=db.expenses.findIndex(x=>x.id===id);db.expenses[i]=e}else db.expenses.push(e);save();$("expenseDialog").close();render()});
+function openCat(c,kind){$("categoryForm").reset();$("catKind").value=kind||"expense";$("catId").value=c?.id||"";$("catEn").value=c?.en||"";$("catTa").value=c?.ta||"";$("catIcon").value=c?.icon||"📁";$("catColor").value=c?.color||"#38bdf8";$("categoryDialogTitle").textContent=(kind==="income"?tr("Income sub category","வருமான துணை வகை")+" – ":"")+(c?tr("Edit","திருத்து"):tr("Add","சேர்க்க"));$("categoryDialog").showModal()}
+function editCat(id){let c=cat(id);if(c)openCat(c)}
+function archiveCat(id){let c=cat(id);if(!c)return;let used=db.expenses.some(e=>e.category===id);if(used){c.archived=!c.archived}else if(confirm(tr("Archive this category?","இந்த வகையை காப்பகப்படுத்தவா?"))){c.archived=true}save();render()}
+$("categoryForm").addEventListener("submit",ev=>{ev.preventDefault();let list=$("catKind").value==="income"?db.incomeCats:db.categories,id=$("catId").value||crypto.randomUUID(),old=list.find(x=>x.id===id);let c={id,en:$("catEn").value.trim(),ta:$("catTa").value.trim(),icon:$("catIcon").value.trim()||"📁",color:$("catColor").value,archived:old?old.archived:false};if(old)Object.assign(old,c);else list.push(c);save();$("categoryDialog").close();render()});
+$("tabs").addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b)setPage(b.dataset.page)});
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.goto)));
+$("langBtn").onclick=()=>{lang=lang==="en"?"ta":"en";save();translate()};
+$("quickAdd").onclick=$("newExpense").onclick=()=>openExpense();
+$("addIncomeBtn").onclick=$("newIncome").onclick=()=>openIncome();
+$("addIncCat").onclick=()=>openCat(null,"income");
+$("addCat").onclick=()=>openCat();
+$("monthPick").value=monthNow();$("incomeMonth").value=monthNow();$("filterMonth").value=monthNow();$("reportMonth").value=monthNow();
+$("monthPick").onchange=render;$("incomeMonth").onchange=renderIncome;$("filterMonth").onchange=renderTx;$("searchTx").oninput=renderTx;$("reportMonth").onchange=renderReports;
+$("currency").value=db.currency;
+$("saveSettings").onclick=()=>{db.currency=$("currency").value;save();render();alert(tr("Settings saved.","அமைப்புகள் சேமிக்கப்பட்டன."))};
+$("exportJson").onclick=()=>download("mv-met-backup-"+dateNow()+".json",JSON.stringify(db,null,2),"application/json");
+$("exportCsv").onclick=()=>{let rows=[["ID","Date","Amount","Category English","Category Tamil","Subcategory","Payment","Description","Notes"],...db.expenses.map(e=>{let c=cat(e.category)||{};return[e.id,e.date,e.amount,c.en||"",c.ta||"",e.subcategory,e.payment,e.description,e.notes]})];download("mv-met-expenses-"+dateNow()+".csv","\ufeff"+rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")};
+function download(name,data,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$("importFile").onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.categories)||!Array.isArray(d.expenses))throw Error();if(confirm(tr("Replace current data with this backup?","தற்போதைய தரவை இந்தக் காப்புப்பிரதியால் மாற்றவா?"))){db=d;save();location.reload()}}catch(e){alert(tr("Invalid MV MET backup file.","சரியான MV MET காப்புப்பிரதி கோப்பு அல்ல."))}ev.target.value=""};
+$("resetData").onclick=()=>{if(confirm(tr("This permanently removes all local data. Continue?","சாதனத்தில் உள்ள அனைத்து தரவுகளும் நிரந்தரமாக அழிக்கப்படும். தொடரவா?"))){localStorage.removeItem("mvmet_db");location.reload()}};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+translate();
+</script>
+</body></html>
